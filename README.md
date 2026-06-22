@@ -9,7 +9,7 @@ Este projeto implementa uma solução de **Rate-Limiting Dinâmico por API Key**
 
 ---
 
-## 🧠 Arquitetura e Decisões de Design
+## Arquitetura e Decisões de Design
 
 A arquitetura foi desenhada baseando-se no padrão de **Escudo de Infraestrutura**, separando dados consistentes/frios de dados voláteis de alta performance.
 
@@ -20,7 +20,7 @@ A arquitetura foi desenhada baseando-se no padrão de **Escudo de Infraestrutura
 
 ---
 
-## 📊 Resultados do Teste de Carga (k6)
+## Resultados do Teste de Carga (k6)
 
 Para provar a resiliência da arquitetura sob estresse brutal, foi executado um teste de carga simulando **50 usuários simultâneos** batendo na API sem parar durante **30 segundos** (Roteiro em `teste-carga.js`).
 
@@ -32,25 +32,50 @@ Para provar a resiliência da arquitetura sob estresse brutal, foi executado um 
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
-* **Java 21** (Virtual Threads Ready)
+* **Java 21** 
 * **Spring Boot 3.x** (Web, Data JPA, Data Redis)
 * **Redis** (Banco NoSQL em memória)
 * **PostgreSQL** (Banco Relacional)
 * **Flyway** (Database Migrations)
-* **MapStruct** (Mapeamento performático de DTOs)
+* **MapStruct** (Mapeamento de DTOs)
 * **Docker & Docker Compose** (Containerização)
 * **k6** (Ferramenta de Teste de Carga feita em Go)
 
 ---
 
-## 🚀 Como Executar o Projeto
+## Como Executar o Projeto
 
 ### Pré-requisitos:
 * Docker e Docker Compose instalados.
 
-### 1. Clonar o repositório e subir a Infraestrutura
+### 1. Clonar o repositório 
+Pegar url do repositório e clonar 
+```bash
+git clone https://github.com/hanrrysantos/rate-limiter-.git
+```
+
+### 2. Subir a Infraestrutura
 Na raiz do projeto, execute o comando abaixo para compilar a aplicação e subir todos os containers (Banco, Redis e API):
 ```bash
+cd rate-limiting
 docker compose up --build -d
+```
+
+### 3. Cadastrar um Cliente (Fluxo Admin)
+Faça uma requisição POST para http://localhost:8080/api/v1/admin/clients enviando o JSON abaixo para associar a empresa ao plano Bronze (ID 1, limite de 5 req/min):
+```bash
+{
+  "nameEnterprise": "Dev Corp",
+  "planId": 1
+}
+```
+
+### 4. Executar o Teste de Carga
+Para replicar as métricas de estresse de 66k requisições utilizando o PowerShell, mude a chave dentro do arquivo teste-carga.js e execute:
+```bash
+Get-Content teste-carga.js | docker run --rm -i --network=host grafana/k6 run -
+```
+
+Desenvolvido por Hanrry Santos - Estudante de Engenharia de Software da UEPA.
