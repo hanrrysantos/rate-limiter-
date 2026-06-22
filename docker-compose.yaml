@@ -7,13 +7,13 @@ services:
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_DB: ${DB_NAME}
-      POSTGRES_USER: ${DB_USER}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME:-postgres_db}
+      POSTGRES_USER: ${DB_USER:-user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-1234}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-user} -d ${DB_NAME:-postgres_db}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -34,8 +34,14 @@ services:
     environment:
       - DB_HOST=postgres-db
       - REDIS_HOST=redis-cache
+      - DB_NAME=${DB_NAME:-postgres_db}
+      - DB_USER=${DB_USER:-user}
+      - DB_PASSWORD=${DB_PASSWORD:-1234}
     depends_on:
       postgres-db:
         condition: service_healthy
       redis-cache:
         condition: service_started
+
+volumes:
+  pgdata:
