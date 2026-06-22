@@ -16,7 +16,7 @@ export default function () {
     const url = 'http://localhost:8080/api/v1/public/data';
     const params = {
         headers: {
-            'X-API-KEY': '2c9059d8-0fb6-4b0c-ac0e-8300e6d2bcb5',
+            'X-API-KEY': 'COLOQUE AQUI A API_KEY GERADA NA CRIACAO DO CLIENT',
         },
     };
 
