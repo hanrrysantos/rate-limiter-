@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  postgres-db:
+    image: postgres:16-alpine
+    container_name: rate-limiting-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: postgres_db
+      POSTGRES_USER: hanrry
+      POSTGRES_PASSWORD: 1234
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hanrry -d postgres_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis-cache:
+    image: redis:7-alpine
+    container_name: rate-limiting-redis
+    ports:
+      - "6379:6379"
+
+  api-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rate-limiting-api
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_HOST=postgres-db
+      - REDIS_HOST=redis-cache
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+      redis-cache:
+        condition: service_started
+
+volumes:
+  pgdata:
