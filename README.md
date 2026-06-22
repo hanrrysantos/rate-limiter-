@@ -1,4 +1,4 @@
-# 🚀 Dynamic Rate-Limiting Ecosystem with Spring Boot, Redis & Docker
+# Ecossistema de limitação de taxa dinâmica com Spring Boot, Redis e Docker
 
 [![Java Version](https://img.shields.io/badge/Java-21-orange.svg)](https://www.oracle.com/java/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen.svg)](https://spring.io/projects/spring-boot)
