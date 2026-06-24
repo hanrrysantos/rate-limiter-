@@ -1,6 +1,6 @@
 package br.com.hanrry.rate_limiting.service;
 
-import br.com.hanrry.rate_limiting.mapper.ClientMapper;
+import br.com.hanrry.rate_limiting.mapper.IClientMapper;
 import br.com.hanrry.rate_limiting.dto.ClientRequestDTO;
 import br.com.hanrry.rate_limiting.dto.ClientResponseDTO;
 import br.com.hanrry.rate_limiting.entity.ClientEntity;
@@ -15,9 +15,9 @@ public class ClientService {
 
     private final IClientRepository clientRepository;
     private final IPlanRepository planRepository;
-    private final ClientMapper mapper;
+    private final IClientMapper mapper;
 
-    public ClientService(IClientRepository clientRepository, IPlanRepository planRepository, ClientMapper mapper) {
+    public ClientService(IClientRepository clientRepository, IPlanRepository planRepository, IClientMapper mapper) {
         this.clientRepository = clientRepository;
         this.planRepository = planRepository;
         this.mapper = mapper;

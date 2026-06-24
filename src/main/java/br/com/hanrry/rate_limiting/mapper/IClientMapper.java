@@ -6,7 +6,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
-public interface ClientMapper {
+public interface IClientMapper {
 
     @Mapping(target = "planName", source = "plan.name")
     ClientResponseDTO toDTO(ClientEntity entity);
