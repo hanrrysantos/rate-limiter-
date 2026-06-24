@@ -1,4 +1,4 @@
-fpackage br.com.hanrry.rate_limiting.filter;
+package br.com.hanrry.rate_limiting.filter;
 
 import br.com.hanrry.rate_limiting.entity.ClientEntity;
 import br.com.hanrry.rate_limiting.repository.IClientRepository;
